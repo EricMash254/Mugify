@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design Your Mug | Mugify</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+</head>
+<body class="designer-body">
+
+    <header class="designer-header">
+        <div class="logo">Mugify Designer</div>
+        <div class="header-actions">
+            <a href="index.html" class="btn-link">Exit</a>
+            <button class="add-cart" onclick="saveDesign()">Add to Cart</button>
+        </div>
+    </header>
+
+    <main class="designer-main">
+        <aside class="tool-bar">
+            <button title="Add Text" onclick="addText()">T</button>
+            <button title="Upload Image" onclick="document.getElementById('img-input').click()">🖼️</button>
+            <input type="file" id="img-input" hidden accept="image/*">
+            <button title="Clear All" onclick="clearCanvas()">🗑️</button>
+        </aside>
+
+        <section class="canvas-area">
+            <div class="canvas-wrapper">
+                <img src="https://i.imgur.com/866r79P.png" alt="Blank Mug" id="mug-base">
+                <div class="canvas-container-overlay">
+                    <canvas id="mug-canvas"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <aside class="settings-panel">
+            <h4>Layer Settings</h4>
+            <div class="control-group">
+                <label>Text Color</label>
+                <input type="color" id="text-color" onchange="updateTextColor(this.value)">
+            </div>
+            <div class="control-group">
+                <label>Font Size</label>
+                <input type="range" min="10" max="100" value="30" oninput="updateFontSize(this.value)">
+            </div>
+            <p style="font-size: 12px; color: #888; margin-top: 20px;">
+                * Drag objects to reposition. Use corners to scale.
+            </p>
+        </aside>
+    </main>
+
+    <script src="assets/js/designer.js"></script>
+</body>
+</html>
